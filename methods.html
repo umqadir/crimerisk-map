@@ -44,7 +44,7 @@
   block group. Zoomed out, the map shows tracts, then county averages.</p>
 
   <h2>Unpublished areas</h2>
-  <table><thead><tr><th>State</th><th>Map</th><th>Card</th></tr></thead><tbody><tr><td>Not published: below a denominator or support floor</td><td>Grey, hatched</td><td>Per resident: Not published: fewer than 550 residents.<br />Crime exposure, one offense: Not published: the modeled denominator here is below its floor.<br />Crime exposure, composite: Not published: at least one of its offenses is below its denominator floor here.<br />County average: Not published: a county average needs at least 2 tracts and 2,500 residents.</td></tr><tr><td>Tract only</td><td>Tract shown</td><td>Murder and rape: published for census tracts only. This is the tract that contains the selected block group.</td></tr><tr><td>No estimate</td><td>Grey</td><td>No estimate for this area.</td></tr></tbody></table>
+  <table><thead><tr><th>State</th><th>Map</th><th>Card</th></tr></thead><tbody><tr><td>Not published: below a denominator or support floor</td><td>Grey, hatched</td><td>Per resident: Not published: fewer than 300 residents (550 in a special-use area).<br />Crime exposure, one offense: Not published: the modeled denominator here is below its floor.<br />Crime exposure, composite: Not published: at least one of its offenses is below its denominator floor here.<br />County average: Not published: a county average needs at least 2 tracts and 2,500 residents.</td></tr><tr><td>Tract only</td><td>Tract shown</td><td>Murder and rape: published for census tracts only. This is the tract that contains the selected block group.</td></tr><tr><td>No estimate</td><td>Grey</td><td>No estimate for this area.</td></tr></tbody></table>
   <p>Where an index is not published, the card still shows the area&#x27;s expected offenses per year, named by its area type (for example, “Park or open space: about 15 robberies a year; no resident or daytime population large enough for a rate”). The count is the model&#x27;s estimate; only the rate is withheld.</p>
 
   <h2>The three composites</h2>
@@ -60,16 +60,25 @@
 
   <h2>Where the numbers come from</h2>
   <p>Police agencies report offense totals to the FBI. Those totals cover a whole city or county,
-  not a neighborhood. We spread each agency's total across the neighborhoods it patrols using what
-  is known to draw each kind of crime &mdash; residents, workers, shops, bars, schools, parking,
-  roads &mdash; and we calibrate that against the cities that publish incident-level data. Where an
-  agency did not report a full year, its total is estimated from its own history and from
-  comparable agencies in the same state.</p>
-  <p>The card reports both steps, separately. The source line says whether the neighborhood
-  number is built mainly from incident records located in that neighborhood or from modeled
-  allocation of an agency total. The jurisdiction line says whether the agency total behind it
-  was reported in full for the data year or estimated; it is absent where no single agency total
-  applies, as in areas covered only by a statewide remainder.</p>
+  not a neighborhood. Each agency's 2025 total is combined with a forecast from its own earlier
+  years, and from comparable agencies where the agency is small, each weighted by how precise it
+  is. A year an agency did not report in full, or that a documented review found defective, is left
+  out of its history rather than counted as zero; an agency with no usable 2025 filing takes the
+  forecast. The totals in each state are then scaled together to the FBI's 2025 estimate for that
+  state, corrected where a documented review replaced an agency's count.</p>
+  <p>Who patrols a town is taken from documented service arrangements (contracts, consolidated
+  departments, county coverage), not from which agency happens to report. Tribal police are placed on
+  their reservation and trust land. We spread each agency's total across the neighborhoods it
+  patrols using what is known to draw each kind of crime &mdash; residents, workers, shops, bars,
+  schools, parking, roads &mdash; and we calibrate that against the cities that publish
+  incident-level data.</p>
+  <p>The card reports both steps, separately. The source line says how much of the neighborhood
+  number comes from incident records located in that neighborhood, as against modeled allocation of
+  an agency total; in a city that publishes incidents the two are blended, and the line follows the
+  blend. The jurisdiction line says whether the agency total behind it was modeled from a complete
+  2025 police filing or modeled because the filing was incomplete or missing; every total on the map
+  is modeled, never the filed count itself. The line is absent where no single agency total applies,
+  as in areas covered only by a statewide remainder.</p>
 
   <h2>How certain this is</h2>
   <p>Most block-group values rest on modeled distribution rather than on incidents counted in that
@@ -89,7 +98,8 @@
       few residents, or an activity base much larger than the residential one. Their scores need
       separate interpretation and are not comparable with a residential block. Those areas can be
       marked on the map; the marking is an annotation, and it does not explain any individual
-      score.</li>
+      score. No denominator counts visitors, so casinos, stadiums and tourist districts can score
+      very high.</li>
   </ol>
 
   <h2>Updates and citation</h2>
@@ -98,9 +108,9 @@
   <a href="download.html">download page</a>.</p>
 
   <h2>Technical methods</h2>
-  <p>The full specification &mdash; temporal kernels, hierarchical agency estimation, the
-  three-expert allocation mixture and its weights, denominator construction, special-use
-  classification, reconciliation to national offense anchors and the validation tables &mdash; is
+  <p>The full specification &mdash; the adjudicated reporting history, precision-weighted agency
+  levels, state totals, service relationships, the three-expert allocation mixture and its weights,
+  denominator construction, special-use classification and the validation tables &mdash; is
   published separately in the project's technical documentation:
   <a href="https://github.com/umqadir/crimerisk/blob/main/docs/METHODOLOGY.md">methodology</a>,
   <a href="https://github.com/umqadir/crimerisk/blob/main/docs/FIELDS.md">field dictionary</a>,
@@ -108,10 +118,10 @@
   <a href="https://github.com/umqadir/crimerisk/blob/main/docs/BUILD.md">build</a>, in the
   <a href="https://github.com/umqadir/crimerisk">source repository</a>.
   Field-level definitions for every published column are also in
-  <a href="https://tiles.qqlab.io/2025.2.1/downloads/fields_block_group.csv">fields_block_group.csv</a> and
-  <a href="https://tiles.qqlab.io/2025.2.1/downloads/fields_tract.csv">fields_tract.csv</a>.</p>
+  <a href="https://tiles.qqlab.io/2025.3/downloads/fields_block_group.csv">fields_block_group.csv</a> and
+  <a href="https://tiles.qqlab.io/2025.3/downloads/fields_tract.csv">fields_tract.csv</a>.</p>
 
-  <h2>Evidence bundle</h2><table><thead><tr><th>File</th><th>Size</th><th>SHA-256</th></tr></thead><tbody><tr><td><a href="https://tiles.qqlab.io/2025.2.1/evidence/crimerisk_2025.2.1_evidence.tar.gz">crimerisk_2025.2.1_evidence.tar.gz</a></td><td>247.6 MB</td><td><code>12a5d0b43faf090f83d44a200071f9415204ddb6849ef308160120651d52df93</code></td></tr></tbody></table>
+  <h2>Evidence bundle</h2><table><thead><tr><th>File</th><th>Size</th><th>SHA-256</th></tr></thead><tbody><tr><td><a href="https://tiles.qqlab.io/2025.3/evidence/crimerisk_2025.3_evidence.tar.gz">crimerisk_2025.3_evidence.tar.gz</a></td><td>290.7 MB</td><td><code>5f8969267ef510556854444571e732c752030866a4cd9dd1a5ba650224a3c49c</code></td></tr></tbody></table>
 
   <p class="meta" id="edition-line"></p>
 </main>
